@@ -8,6 +8,10 @@ create table if not exists public.docs (
   primary key (user_id, col, id)
 );
 
+-- Accesso alla tabella solo per chi ha fatto login (i visitatori anonimi non hanno permessi).
+revoke all on public.docs from anon;
+grant select, insert, update, delete on public.docs to authenticated;
+
 -- Ognuno vede e modifica solo i propri dati.
 alter table public.docs enable row level security;
 drop policy if exists "docs_select_own" on public.docs;
